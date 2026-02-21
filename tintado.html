@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tintado Profesional - Yann Racing Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121416;        
+            --card-gray: #798590;       
+            --accent-yellow: #ffc107;   
+            --input-dark: #1d1f21;      
+        }
+
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            /* Centrado total */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .text-accent { color: var(--accent-yellow) !important; }
+        .label-accent { color: var(--accent-yellow) !important; }
+
+        .nav-back { 
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+        }
+        .nav-back a { color: var(--accent-yellow); text-decoration: none; font-size: 0.95rem; }
+
+        .card-quote { 
+            background: var(--card-gray); 
+            border: none;
+            border-radius: 25px; 
+            padding: 2.5rem !important;
+            width: 100%;
+            max-width: 900px; /* Ancho máximo de la tarjeta */
+        }
+
+        .form-control, .form-select, .form-range {
+            background-color: var(--input-dark) !important;
+            border: 1px solid #444 !important;
+            color: #ffffff !important;
+            border-radius: 10px;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--accent-yellow);
+        }
+
+        .price-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px dashed var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            background-color: #25d366;
+            color: white;
+            font-weight: 800;
+            border: none;
+            border-radius: 12px;
+            padding: 18px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-checkout:hover {
+            background-color: #1eb954;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .section-title { color: var(--accent-yellow); font-weight: bold; }
+        .text-muted-custom { color: #e0e0e0; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-back">
+        <a href="index.html">← Volver al Inicio</a>
+    </nav>
+
+    <div class="container d-flex justify-content-center">
+        <div class="card card-quote shadow-lg">
+            <h1 class="text-center fw-bold mb-1 text-accent">Tintado Profesional</h1>
+            <p class="text-center mb-5 text-white">Protección UV y reducción de calor hasta un 99%.</p>
+            
+            <form id="formTintado">
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold label-accent" for="vehiculoTintado">Tu Vehículo:</label>
+                            <input type="text" id="vehiculoTintado" class="form-control" placeholder="Ej: Honda CR-V 2024" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="section-title d-block mb-2" for="tipoPelicula">Tipo de Papel:</label>
+                            <select class="form-select" id="tipoPelicula" required>
+                                <option value="" selected disabled>Selecciona calidad...</option>
+                                <option value="3M Ceramico Completo" data-base="13500">3M Ceramico (Completo)</option>
+                                <option value="3M Ceramico Parcial" data-base="13500">3M Ceramico (Dos puertas y Delantero)</option>
+                                <option value="Nano Ceramic Pro Completo" data-base="5500">Nano Ceramic Pro (Completo)</option>
+                                <option value="Nano Ceramic Pro Parcial" data-base="13500">Nano Ceramico Pro (Dos puertas y Delantero)</option>
+                                <option value="Nano Ceramic Jeepeta" data-base="4000">Nano Ceramic (Jeepeta completo)</option>
+                                <option value="Nano Ceramic Carro" data-base="3500">Nano Ceramic (Carro completo)</option>
+                                <option value="Nano Ceramic Parcial" data-base="2400">Nano Ceramic (Dos puertas y Delantero)</option>
+                                <option value="OneLux Fotogray Completo" data-base="2500">OneLux Fotogray (Completo)</option>
+                                <option value="OneLux Fotogray Parcial" data-base="1600">OneLux Fotogray (Dos puertas y Delantero)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="oscuridad" class="section-title">Oscuridad frontal: <span id="valOscuridad">20%</span></label>
+                            <input type="range" class="form-range" min="20" max="35" step="15" id="oscuridad" value="20">
+                            <div class="d-flex justify-content-between text-muted-custom">
+                                <span>Oscuro (20%)</span>
+                                <span>Claro (35%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 d-flex flex-column justify-content-center">
+                        <div class="price-box">
+                            <p class="small text-white mb-0">Total Estimado:</p>
+                            <h2 class="fw-bold text-warning mb-0" id="totalDisplay">RD$ 0</h2>
+                        </div>
+
+                        <button type="submit" class="btn btn-checkout w-100 mt-3">
+                            PAGAR CON TARJETA (WA)
+                        </button>
+                        <p class="text-center mt-3 small opacity-75">💳 Visa, Mastercard y Amex mediante link de pago seguro.</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const tipoSelect = document.getElementById('tipoPelicula');
+        const slider = document.getElementById('oscuridad');
+        const valOscuridad = document.getElementById('valOscuridad');
+        const totalDisplay = document.getElementById('totalDisplay');
+
+        function calcularPrecio() {
+            let total = 0;
+            const selected = tipoSelect.options[tipoSelect.selectedIndex];
+            
+            if(selected.value !== "") {
+                total = parseInt(selected.getAttribute('data-base'));
+            }
+
+            totalDisplay.innerText = `RD$ ${total.toLocaleString()}`;
+            valOscuridad.innerText = slider.value + "%";
+        }
+
+        tipoSelect.addEventListener('change', calcularPrecio);
+        slider.addEventListener('input', calcularPrecio);
+
+        document.getElementById('formTintado').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const vehiculo = document.getElementById('vehiculoTintado').value;
+            const material = tipoSelect.value;
+            const oscuridad = slider.value;
+            const total = totalDisplay.innerText;
+
+            const mensaje = `Hola Yann Racing Shop! 💎%0A%0A` +
+                          `Deseo reservar un servicio de Tintado Profesional:%0A%0A` +
+                          `🚗 *Vehículo:* ${vehiculo}%0A` +
+                          `🧪 *Película:* ${material}%0A` +
+                          `🌑 *Oscuridad Frontal:* ${oscuridad}%25%0A` +
+                          `💰 *Total Estimado:* ${total}%0A%0A` +
+                          `¿Me pueden enviar el link de pago para confirmar mi cita?`;
+
+            window.open(`https://wa.me/18098077658?text=${mensaje}`, '_blank');
+        });
+    </script>
+</body>
+</html>

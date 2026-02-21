@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protección PPF - Yann Racing Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121416;         
+            --card-gray: #798590;       
+            --accent-yellow: #ffc107;   
+            --input-dark: #1d1f21;      
+        }
+
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Clases de utilidad para corregir avisos de linter */
+        .text-accent-yellow { color: var(--accent-yellow) !important; }
+        .section-title { color: var(--accent-yellow); font-weight: bold; }
+
+        .nav-back { padding: 20px 0; }
+        .nav-back a { color: var(--accent-yellow); text-decoration: none; font-size: 0.95rem; }
+        .nav-back a:hover { text-decoration: underline; }
+
+        .card-quote { 
+            background: var(--card-gray); 
+            border: none;
+            border-radius: 25px; 
+            padding: 2.5rem !important;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--input-dark) !important;
+            border: 1px solid #444 !important;
+            color: #ffffff !important;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .form-check-input {
+            background-color: #fff;
+            border: none;
+            width: 1.4em;
+            height: 1.4em;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--accent-yellow);
+        }
+
+        .price-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px dashed var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            background-color: #25d366;
+            color: white;
+            font-weight: 800;
+            border: none;
+            border-radius: 12px;
+            padding: 18px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-checkout:hover {
+            background-color: #1eb954;
+            transform: translateY(-2px);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav class="nav-back">
+            <a href="index.html">← Volver al Inicio</a>
+        </nav>
+
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-11 col-lg-9">
+                <div class="card card-quote shadow-lg">
+                    <h1 class="text-center fw-bold mb-1 text-accent-yellow">Cotizador de PPF</h1>
+                    <p class="text-center mb-5 text-white">Protección invisible contra piedras y rayones.</p>
+                    
+                    <form id="formPPF">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <div class="mb-4">
+                                    <label for="vehiculoPPF" class="form-label fw-bold text-accent-yellow">Vehículo (Marca y Modelo):</label>
+                                    <input type="text" id="vehiculoPPF" class="form-control" placeholder="Ej: BMW M3 2024" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <p class="section-title">Paquetes de Protección:</p>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input cost-item" type="checkbox" id="frente" data-price="15000" value="Frente Protegido">
+                                        <label class="form-check-label ms-2 text-white" for="frente">Frente Completo (Bonete, Bumper, Guardalodos)</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input cost-item" type="checkbox" id="basico" data-price="8000" value="Kit Básico">
+                                        <label class="form-check-label ms-2 text-white" for="basico">Kit Básico (Bumper y Espejos)</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input cost-item" type="checkbox" id="interiores" data-price="5000" value="Interiores">
+                                        <label class="form-check-label ms-2 text-white" for="interiores">Protección de Pantallas e Interiores</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input cost-item" type="checkbox" id="completo" data-price="45000" value="PPF Completo">
+                                        <label class="form-check-label ms-2 text-white" for="completo">PPF Carrocería Completa</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="mb-4">
+                                    <label for="tipoPPF" class="section-title d-block mb-2">Tipo de Película:</label>
+                                    <select class="form-select" id="tipoPPF" required>
+                                        <option value="Transparente Brillante" data-mod="1">Transparente Brillante</option>
+                                        <option value="Satinado (Matte)" data-mod="1.2">Satinado / Matte (+20%)</option>
+                                        <option value="Auto-curable Premium" data-mod="1.5">Premium Auto-curable (+50%)</option>
+                                    </select>
+                                </div>
+
+                                <div class="price-box mt-4">
+                                    <p class="small text-white mb-0">Inversión Estimada:</p>
+                                    <h2 class="fw-bold text-warning mb-0" id="totalPPF">RD$ 0</h2>
+                                </div>
+
+                                <button type="submit" class="btn btn-checkout w-100 mt-3">
+                                    COTIZAR POR WHATSAPP
+                                </button>
+                                <p class="text-center mt-3 small opacity-75">Garantía de hasta 10 años en PPF</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tipoSelect = document.getElementById('tipoPPF');
+        const checkboxes = document.querySelectorAll('.cost-item');
+        const totalDisplay = document.getElementById('totalPPF');
+
+        function calcularPPF() {
+            let base = 0;
+            checkboxes.forEach(item => {
+                if(item.checked) base += parseInt(item.getAttribute('data-price'));
+            });
+
+            const multiplicador = parseFloat(tipoSelect.options[tipoSelect.selectedIndex].getAttribute('data-mod'));
+            const total = base * multiplicador;
+            
+            totalDisplay.innerText = `RD$ ${total.toLocaleString()}`;
+        }
+
+        tipoSelect.addEventListener('change', calcularPPF);
+        checkboxes.forEach(chk => chk.addEventListener('change', calcularPPF));
+
+        document.getElementById('formPPF').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const vehiculo = document.getElementById('vehiculoPPF').value;
+            const tipo = tipoSelect.value;
+            const total = totalDisplay.innerText;
+            
+            let seleccion = [];
+            checkboxes.forEach(chk => { if(chk.checked) seleccion.push(chk.value); });
+
+            if(seleccion.length === 0) {
+                alert("Selecciona al menos un área para proteger.");
+                return;
+            }
+
+            const mensaje = `Hola Yann Racing Shop! 🛡️%0A%0A` +
+                          `Me interesa proteger mi vehículo con PPF:%0A%0A` +
+                          `🚗 *Vehículo:* ${vehiculo}%0A` +
+                          `🛡️ *Áreas:* ${seleccion.join(", ")}%0A` +
+                          `✨ *Película:* ${tipo}%0A` +
+                          `💰 *Estimado:* ${total}%0A%0A` +
+                          `¿Tienen disponibilidad para esta semana?`;
+
+            window.open(`https://wa.me/18098077658?text=${mensaje}`, '_blank');
+        });
+    </script>
+</body>
+</html>

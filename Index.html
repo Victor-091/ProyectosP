@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yann Racing Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 100px; }
+        .spacer-top { margin-top: 90px; }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+            border-color: #ffc107;
+        }
+
+        /* Ajuste para que las 4 o 6 columnas se vean bien */
+        .card-img-top {
+            height: 200px; /* Reducido un poco para que quepan más en pantalla */
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-warning" href="#">
+                    <img src="Logo Yann.jpg" alt="Logo de Yann Racing Shop" width="30" height="30" class="d-inline-block align-text-top me-2">
+                    Yann Racing Shop
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-warning" href="#" id="navbarServicios" data-bs-toggle="dropdown">Servicios de Taller</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="mantenimiento.html">Mantenimiento General</a></li>
+                                <li><a class="dropdown-item" href="pintura.html">Pintura Automotriz</a></li>
+                                <li><a class="dropdown-item" href="ppf.html">Instalación de PPF</a></li>
+                                <li><a class="dropdown-item" href="tintado.html">Instalación de Tintado</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarTienda" data-bs-toggle="dropdown">Tienda de Accesorios</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#seccion-Baterias">Baterias</a></li>
+                                <li><a class="dropdown-item" href="#seccion-luces">Luces LED</a></li>
+                                <li><a class="dropdown-item" href="#seccion-audio">Sistemas de Audio</a></li>
+                                <li><a class="dropdown-item" href="#seccion-suspension">Suspensión Deportiva</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#sobre-nosotros">Sobre Nosotros</a></li>
+                    </ul>
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Buscar repuestos..." aria-label="Buscar">
+                        <button class="btn btn-outline-warning" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <style>
+    .hero-section {
+        background: linear-gradient(90deg, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.4) 100%), 
+                    url('https://images.unsplash.com/photo-1486006396113-ad750476d1a1?q=80&w=2000&auto=format&fit=crop'); /* Imagen de fondo sugerida */
+        background-size: cover;
+        background-position: center;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .label-racing {
+        font-size: 3.5rem;
+        font-weight: 900;
+        letter-spacing: -1px;
+        line-height: 1;
+        color: #ffffff;
+        text-transform: uppercase;
+    }
+
+    .accent-line {
+        height: 4px;
+        opacity: 1 !important;
+        border: none;
+        background-color: #ffc107; /* Amarillo Warning */
+    }
+
+    .btn-warning {
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-warning:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(255, 193, 7, 0.3) !important;
+    }
+</style>
+
+<style>
+    /* Configuración de la sección principal */
+    .hero-section {
+        background-color: #000; /* Fondo negro sólido */
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .label-racing {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        line-height: 1;
+        color: #fff;
+    }
+
+    .accent-line {
+        height: 5px;
+        background-color: #ffc107;
+        border: none;
+        opacity: 1;
+    }
+
+    /* Estructura del Collage */
+    .collage-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 200px);
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .collage-item {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .collage-item:hover {
+        transform: scale(1.03);
+        border-color: #ffc107;
+    }
+
+    /* La primera foto ocupa dos filas (es la grande) */
+    .item-1 {
+        grid-row: span 2;
+    }
+
+    @media (max-width: 768px) {
+        .collage-container {
+            grid-template-rows: repeat(2, 150px);
+            margin-top: 30px;
+        }
+    }
+</style>
+
+<div class="spacer-top"></div>
+
+<main class="container-fluid px-0">
+    <section class="py-5 px-4 hero-section">
+        <div class="container">
+            <div class="row align-items: center;">
+                
+                <div class="col-lg-6">
+                    <h1 class="label-racing mb-0">POTENCIA <span class="text-warning">&</span></h1>
+                    <h1 class="label-racing">ESTILO</h1>
+                    
+                    <p class="lead text-light opacity-75 mt-4">
+                        Taller de Servicio Especializado y Venta de Accesorios.
+                    </p>
+                    
+                    <hr class="my-4 accent-line w-25">
+                    
+                    <button class="btn btn-warning btn-lg fw-bold shadow-lg px-5 py-3 mt-3">
+                        ¡HAZ TU CITA!
+                    </button>
+                </div>
+
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="collage-container">
+                        <img src="s200.jpeg" 
+                             alt="Auto Deportivo" class="collage-item item-1">
+                        
+                        <img src="Evolution.jpeg" 
+                             alt="Motor" class="collage-item">
+                        
+                        <img src="Porsches.jpeg" 
+                             alt="Rines" class="collage-item">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+    <section id="seccion-baterias" class="py-5 container-fluid px-4">
+
+    <section id="seccion-baterias" class="py-5">
+    <div class="container-fluid px-4">
+        <h3 class="fw-bold text-warning mb-4 text-center">Baterías</h3>
+        <div class="row g-4">
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="bateria1.jpg" class="card-img-top" alt="Batería Tronic">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Tronic Gold 12V</h5>
+                        <p class="card-text text-muted small mb-2">Máximo poder de arranque.</p>
+                        <span class="badge bg-warning text-dark">Consultar Precio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="bateria2.jpg" class="card-img-top" alt="Batería Tronic">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Tronic Silver</h5>
+                        <p class="card-text text-muted small mb-2">Larga duración garantizada.</p>
+                        <span class="badge bg-warning text-dark">Consultar Precio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="bateria3.jpg" class="card-img-top" alt="Batería Tronic">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Tronic Heavy Duty</h5>
+                        <p class="card-text text-muted small mb-2">Para vehículos de carga.</p>
+                        <span class="badge bg-warning text-dark">Consultar Precio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="bateria4.jpg" class="card-img-top" alt="Batería Tronic">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Tronic AGM</h5>
+                        <p class="card-text text-muted small mb-2">Tecnología Start-Stop.</p>
+                        <span class="badge bg-warning text-dark">Consultar Precio</span>
+                    </div>
+                </div>
+            </div>
+
+            </div> </div> </section>
+
+            
+        <section id="seccion-luces" class="py-5 border-top border-secondary">
+    <div class="container-fluid px-4">
+        <h3 class="fw-bold text-warning mb-4 text-center">Luces LED</h3>
+        <div class="row g-4">
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Only 90W.jpeg" class="card-img-top" alt="Only LED 90W">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Only LED 90W</h5>
+                        <p class="card-text text-muted small mb-2">9000 Lumens - Blanco Frío.</p>
+                        <span class="badge bg-warning text-dark">En Stock</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Only LED 120W">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Only LED 120W</h5>
+                        <p class="card-text text-muted small mb-2">12000 Lumens - Blanco Frío.</p>
+                        <span class="badge bg-warning text-dark">En Stock</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Only 150W.jpeg" class="card-img-top" alt="Only LED 150W">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Only LED 150W</h5>
+                        <p class="card-text text-muted small mb-2">15000 Lumens - Blanco Frío.</p>
+                        <span class="badge bg-warning text-dark">En Stock</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="MP 110W.jpeg" class="card-img-top" alt="MP 110W">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">MP 110W RGB</h5>
+                        <p class="card-text text-muted small mb-2">11000 Lumens - RGB / Blanco.</p>
+                        <span class="badge bg-warning text-dark">En Stock</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card h-100 shadow-sm text-center">
+                    <img src="Onlyled.jpeg" class="card-img-top" alt="Producto LED">
+                    <div class="card-body p-2">
+                        <h5 class="card-title fw-bold">Producto #5</h5>
+                        <p class="card-text text-muted small mb-2">Descripción del producto.</p>
+                        <span class="badge bg-warning text-dark">Consultar</span>
+                    </div>
+                </div>
+            </div>
+
+            </div> </div> </section>
+    
+
+        <section id="seccion-audio" class="py-5 border-top border-secondary text-center">
+            <h3 class="fw-bold text-warning mb-4">Sistemas de Audio</h3>
+            <p class="text-muted fst-italic">Galería en construcción - ¡Visítanos!</p>
+        </section>
+
+        <section id="seccion-suspension" class="py-5 border-top border-secondary">
+            <h3 class="fw-bold text-warning mb-4 text-center">Suspensión Deportiva</h3>
+            <div class="row justify-content-center">
+                <div class="col-md-4 col-6">
+                    <div class="card h-100 shadow-sm text-center">
+                        <img src="coilovers.jpg" class="card-img-top" alt="Suspensión">
+                        <div class="card-body p-2">
+                            <h5 class="card-title fw-bold">Coilovers Ajustables</h5>
+                            <span class="badge bg-dark">Novedad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre-nosotros" class="py-5 border-top border-warning">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold text-warning mb-4">Sobre Nosotros</h2>
+                    <p class="text-light-emphasis">En <strong>Yann Racing Shop</strong>, nuestra pasión es llevar el rendimiento y la estética de tu vehículo al siguiente nivel.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <h5 class="fw-bold text-warning">+ 4 Años</h5>
+                            <p class="small text-muted">De Experiencia</p>
+                        </div>
+                        <div class="col-6">
+                            <h5 class="fw-bold text-warning">100% Real</h5>
+                            <p class="small text-muted">Pasión Racing</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <img src="Local Yann.jpeg" alt="Fachada del taller" class="img-fluid rounded shadow-lg border border-warning">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0 text-secondary">&copy; 2026 - Yann Racing Shop | Calidad y Velocidad</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+<script>
+// 1. BUSCADOR EN TIEMPO REAL
+document.getElementById('buscadorBaterias')?.addEventListener('keyup', function() {
+    let filtro = this.value.toLowerCase();
+    let productos = document.querySelectorAll('.card'); // Busca en todas las tarjetas
+    
+    productos.forEach(card => {
+        let texto = card.innerText.toLowerCase();
+        // Si el texto coincide, mostramos la columna que contiene la tarjeta
+        let columna = card.parentElement; 
+        columna.style.display = texto.includes(filtro) ? '' : 'none';
+    });
+});
+
+// 2. WHATSAPP DINÁMICO (Ventas directas)
+document.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('badge') || e.target.classList.contains('btn-warning')) {
+        let card = e.target.closest('.card');
+        if (card) {
+            let nombreProducto = card.querySelector('.card-title').innerText;
+            let mensaje = `Hola Yann Racing Shop, me interesa este producto: ${nombreProducto}. ¿Podrían darme más información?`;
+            let url = `https://wa.me/1849XXXXXXX?text=${encodeURIComponent(mensaje)}`; // Cambia las X por tu número
+            window.open(url, '_blank');
+        }
+    }
+});
+
+// 3. CARRITO SIMPLE (Contador de interés)
+let contadorCarrito = 0;
+function agregarAlCarrito(nombre) {
+    contadorCarrito++;
+    alert(`${nombre} añadido a tu lista de interés. Total: ${contadorCarrito}`);
+    // Aquí podrías actualizar un icono de carrito en el navbar
+}
+
+// 4. ANIMACIÓN DE ENTRADA (Efecto visual)
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in-visible');
+        }
+    });
+});
+
+document.querySelectorAll('.card').forEach(card => {
+    card.classList.add('fade-in'); // Necesitas añadir este CSS abajo
+    observer.observe(card);
+});
+
+// 5. VALIDACIÓN DE FORMULARIO DE CITA
+function validarCita(event) {
+    let telefono = document.getElementById('telefono')?.value;
+    if (telefono && telefono.length < 10) {
+        alert("Por favor, introduce un número de teléfono válido.");
+        event.preventDefault();
+        return false;
+    }
+    alert("¡Cita enviada con éxito! Nos vemos en el taller.");
+}
+</script>
+
+</body>
+</html>
